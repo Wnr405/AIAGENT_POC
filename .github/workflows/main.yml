@@ -37,13 +37,13 @@ jobs:
             username: "${{ github.actor }}",
             password: "${{ secrets.GITHUB_TOKEN }}",
           }
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: cms-api/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.registry }}/cms-api:${{ steps.meta.outputs.tag }}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: cms-web/Dockerfile
